@@ -2924,7 +2924,8 @@ jobs:
         run: |
           sudo apt-get update -y
           sudo apt-get install -y qemu-user-static binfmt-support
-          docker run --rm --privileged multiarch/qemu-user-static --reset -p yes
+          # Host is arm64; register arm32 binfmt with an arm64-capable helper image.
+          docker run --rm --privileged --platform linux/arm64 tonistiigi/binfmt --install arm
           docker run --rm --platform linux/arm/v7 arm32v7/ubuntu:18.04 uname -m
 
       - name: Install Rust toolchain
