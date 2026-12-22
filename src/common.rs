@@ -1363,14 +1363,15 @@ pub fn get_webrtc_enabled() -> bool {
 
 pub fn get_local_option(key: &str) -> String {
     let v = LocalConfig::get_option(key);
+    // Modified 2026-12-22: keep UDP/IPv6/WebRTC P2P defaults enabled on this
+    // self-hosted build. Official clients disable them when the ID server is
+    // not rustdesk.com.
     if key == keys::OPTION_ENABLE_UDP_PUNCH
         || key == keys::OPTION_ENABLE_IPV6_PUNCH
         || key == keys::OPTION_ENABLE_WEBRTC
     {
         if v.is_empty() {
-            if !is_public(&Config::get_rendezvous_server()) {
-                return "N".to_owned();
-            }
+            return "Y".to_owned();
         }
     }
     if key == "lang" && (v == "pt" || v == "br") {

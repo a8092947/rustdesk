@@ -12,6 +12,9 @@
 > **Misuse Disclaimer:** <br>
 > The developers of RustDesk do not condone or support any unethical or illegal use of this software. Misuse, such as unauthorized access, control or invasion of privacy, is strictly against our guidelines. The authors are not responsible for any misuse of the application.
 
+> [!NOTE]
+> **Modified 2026-12-22:** This fork defaults clients to ID server `remote.code-mouth.cc` and enables UDP/IPv6/WebRTC P2P defaults for that self-hosted server. It remains licensed under AGPL-3.0. Corresponding source: https://github.com/a8092947/rustdesk and https://github.com/a8092947/hbb_common.
+
 
 Chat with us: [Discord](https://discord.gg/nDceKgxnkV) | [Twitter](https://twitter.com/rustdesk) | [Reddit](https://www.reddit.com/r/rustdesk) | [YouTube](https://www.youtube.com/@rustdesk)
 
